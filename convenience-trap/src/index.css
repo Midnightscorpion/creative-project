@@ -1,0 +1,557 @@
+/* ============================================================================
+   SECTION 1: RISOGRAPH + 70S GROOVY EDITORIAL DESIGN TOKENS
+   Edit colours, fonts, and shadows here to restyle the entire game globally.
+   ============================================================================ */
+:root {
+  /* Core Suggested Palette */
+  --paper-cream: #f6f1e5;
+  --paper-card: #fbf8f1;
+  --paper-warm: #efe7d4;
+  --charcoal-green: #1e2b22;
+  --moss: #5b7a54;
+  --moss-light: #dce7d8;
+  --burnt-orange: #d95d39;
+  --burnt-orange-light: #fae1d9;
+  --muted-blue: #567c96;
+  --muted-blue-light: #dce8f0;
+  --ochre: #d89a3c;
+  --ochre-light: #f9eccf;
+  --retro-pink: #e8a598;
+  --retro-pink-light: #f9e4df;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Tactile Risograph Offset Shadows */
+  --shadow-riso: 4px 4px 0px var(--charcoal-green);
+  --shadow-riso-lg: 7px 7px 0px var(--charcoal-green);
+  --shadow-riso-orange: 5px 5px 0px var(--burnt-orange);
+  --shadow-riso-moss: 5px 5px 0px var(--moss);
+}
+
+/* ============================================================================
+   SECTION 2: BASE RESET & PAPER GRAIN TEXTURE
+   ============================================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--paper-cream);
+  color: var(--charcoal-green);
+  font-family: var(--font-body);
+  line-height: 1.45;
+  min-height: 100vh;
+  /* Subtle Risograph Halftone + Paper Grain Background */
+  background-image:
+    radial-gradient(rgba(30, 43, 34, 0.065) 1px, transparent 0),
+    radial-gradient(rgba(217, 93, 57, 0.04) 1px, transparent 0);
+  background-size: 22px 22px, 31px 31px;
+  background-position: 0 0, 11px 13px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* ============================================================================
+   SECTION 3: REUSABLE RETRO EDITORIAL CONTAINERS & BUTTONS
+   ============================================================================ */
+.app-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px 20px 48px;
+}
+
+.riso-panel {
+  background: var(--paper-card);
+  border: 2.5px solid var(--charcoal-green);
+  border-radius: 18px;
+  box-shadow: var(--shadow-riso);
+  padding: 20px;
+}
+
+.riso-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--charcoal-green);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--paper-warm);
+}
+
+.btn-groovy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 2.5px solid var(--charcoal-green);
+  background: var(--ochre);
+  color: var(--charcoal-green);
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-riso);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.btn-groovy:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--charcoal-green);
+}
+
+.btn-groovy:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--charcoal-green);
+}
+
+.btn-groovy:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-groovy.btn-moss {
+  background: var(--moss);
+  color: var(--paper-cream);
+}
+
+.btn-groovy.btn-orange {
+  background: var(--burnt-orange);
+  color: var(--paper-cream);
+}
+
+.btn-groovy.btn-cream {
+  background: var(--paper-card);
+  color: var(--charcoal-green);
+}
+
+.btn-groovy.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  box-shadow: 3px 3px 0px var(--charcoal-green);
+}
+
+/* ============================================================================
+   SECTION 4: TOP NAVIGATION & PHASE STEPPER BAR
+   ============================================================================ */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  background: var(--paper-card);
+  border: 2.5px solid var(--charcoal-green);
+  border-radius: 20px;
+  box-shadow: var(--shadow-riso);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.brand-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--burnt-orange);
+  font-weight: 700;
+}
+
+.stepper-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.step-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--charcoal-green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--paper-warm);
+  opacity: 0.65;
+}
+
+.step-pill.active {
+  background: var(--burnt-orange);
+  color: var(--paper-cream);
+  opacity: 1;
+  box-shadow: 2px 2px 0px var(--charcoal-green);
+}
+
+.step-pill.done {
+  background: var(--moss-light);
+  opacity: 1;
+}
+
+/* ============================================================================
+   SECTION 5: SHARED ENVIRONMENTAL TRACKERS (0-10 BOARD)
+   ============================================================================ */
+.trackers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+  .trackers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tracker-card {
+  background: var(--paper-card);
+  border: 2.5px solid var(--charcoal-green);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-riso);
+  position: relative;
+}
+
+.tracker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.tracker-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.tracker-sub {
+  font-size: 0.76rem;
+  opacity: 0.8;
+}
+
+.tracker-steps {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.tracker-cell {
+  height: 28px;
+  border-radius: 6px;
+  border: 1.5px solid var(--charcoal-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--paper-warm);
+  transition: all 0.25s ease;
+}
+
+.tracker-cell.danger-zone {
+  border-style: dashed;
+}
+
+.tracker-cell.active-W {
+  background: var(--burnt-orange);
+  color: var(--paper-cream);
+  transform: scale(1.12);
+  box-shadow: 2px 2px 0px var(--charcoal-green);
+}
+
+.tracker-cell.active-E {
+  background: var(--muted-blue);
+  color: var(--paper-cream);
+  transform: scale(1.12);
+  box-shadow: 2px 2px 0px var(--charcoal-green);
+}
+
+.tracker-cell.active-R {
+  background: var(--moss);
+  color: var(--paper-cream);
+  transform: scale(1.12);
+  box-shadow: 2px 2px 0px var(--charcoal-green);
+}
+
+/* ============================================================================
+   SECTION 6: GAME CARDS (RISOGRAPH + 70S GROOVY EDITORIAL + TWO SIDES OF CHOICE)
+   ============================================================================ */
+.game-card {
+  background: var(--paper-card);
+  border: 2.5px solid var(--charcoal-green);
+  border-radius: 20px;
+  box-shadow: var(--shadow-riso);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-riso-lg);
+}
+
+.game-card.selected {
+  outline: 4px solid var(--burnt-orange);
+  transform: translateY(-5px);
+}
+
+/* Top Consumer Culture Receipt Strip */
+.card-receipt-top {
+  padding: 10px 14px 8px;
+  border-bottom: 2px dashed var(--charcoal-green);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.card-cat-choice .card-receipt-top {
+  background: var(--ochre-light);
+}
+.card-cat-action .card-receipt-top {
+  background: var(--moss-light);
+}
+.card-cat-event .card-receipt-top {
+  background: var(--muted-blue-light);
+}
+.card-cat-butterfly .card-receipt-top {
+  background: var(--retro-pink-light);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.18;
+  padding: 10px 14px 4px;
+}
+
+.card-art-frame {
+  margin: 6px 14px;
+  border: 2px solid var(--charcoal-green);
+  border-radius: 14px;
+  background: var(--paper-cream);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-situation {
+  padding: 4px 14px 10px;
+  font-size: 0.83rem;
+  color: var(--charcoal-green);
+}
+
+/* Split Choice Boxes (Immediate Gain vs Ecological Consequence) */
+.choice-options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.choice-option-btn {
+  text-align: left;
+  background: var(--paper-cream);
+  border: 2px solid var(--charcoal-green);
+  border-radius: 12px;
+  padding: 9px 11px;
+  transition: all 0.14s ease;
+}
+
+.choice-option-btn:hover:not(:disabled) {
+  background: var(--ochre-light);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--charcoal-green);
+}
+
+.choice-option-btn.picked {
+  background: var(--burnt-orange);
+  color: var(--paper-cream);
+  box-shadow: 3px 3px 0px var(--charcoal-green);
+}
+
+.choice-option-btn.picked .pill-chip {
+  background: var(--paper-cream);
+  color: var(--charcoal-green);
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.pill-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1.5px solid var(--charcoal-green);
+  background: var(--paper-card);
+}
+
+.pill-chip.cost {
+  background: var(--paper-warm);
+}
+.pill-chip.comfort {
+  background: var(--ochre-light);
+}
+.pill-chip.impact-bad {
+  background: var(--burnt-orange-light);
+  color: #7d250d;
+}
+.pill-chip.impact-good {
+  background: var(--moss-light);
+  color: #1f3c19;
+}
+
+.card-footer-barcode {
+  padding: 7px 14px;
+  border-top: 2px solid var(--charcoal-green);
+  background: var(--paper-warm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+/* ============================================================================
+   SECTION 7: TABLETOP LAYOUT & PLAYER SHEET
+   ============================================================================ */
+.table-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .table-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 16px;
+}
+
+.player-sheet-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.stat-box {
+  background: var(--paper-cream);
+  border: 2px solid var(--charcoal-green);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.record-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  margin-top: 8px;
+}
+
+.record-table th,
+.record-table td {
+  border-bottom: 1.5px solid rgba(30, 43, 34, 0.25);
+  padding: 6px 4px;
+  text-align: left;
+}
+
+.record-table th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+/* ============================================================================
+   SECTION 8: PRIVACY CURTAIN & MODALS
+   ============================================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 43, 34, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--paper-cream);
+  border: 3px solid var(--charcoal-green);
+  border-radius: 24px;
+  box-shadow: 10px 10px 0px var(--charcoal-green);
+  max-width: 780px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 26px;
+}
